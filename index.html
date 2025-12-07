@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Gökçe Karaçor-Portfolio</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Arima+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        
+    </head>
+
+    <body>
+
+        
+    <header class="site-header">
+
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">
+                    <img src="img/logo.png" alt="GK logosu">
+                </a>
+            </div>    
+
+            <nav class="main-nav">
+                <a href="#"class="nav-link active">HOME</a>
+                <a href="#"class="nav-link">ABOUT</a>
+                <a href="#"class="nav-link">GALLERY</a>
+                <a class="nav-link" href="#contact">CONTACT</a>
+            </nav>
+
+            <div class="nav-spacer"></div>
+    
+
+
+
+        </div>
+
+    </header>
+
+    <div class="container">
+         <main class="hero">
+            
+            <section class="hero-left">
+                <h1>Hi, I'm Gökçe - AKA Tinkerbell.</h1>
+
+                <p class="subtitle">
+                "♥ I design cute things &amp; break CSS daily ♥"</p>
+
+                <p class="tagline">
+                    Turning ideas into colorful digital experiences.
+                </p>
+
+                <div class="skill-blobs">
+                    <div class="blob blob-code">
+                        <img src="img/code-image.png" alt="Code Skills" class="blob-icon">
+                    </div>
+
+                    <div class="blob blob-ui">
+                        <img src="img/ux-ui-image.png" alt="UI/UX skills" class="blob-icon">
+                    </div>
+
+                    <div class="blob blob-figma">
+                        <img src="img/figma-image.png" alt="Figma Design" class="blob-icon">
+                    </div>
+                </div>
+
+
+            </section>
+
+            <section class="hero-right">
+                <div class="avatar-card">
+                    <img src="img/profile-image.png" alt="profile-image">
+                </div>
+                
+                <p class="name">Gökçe Karaçor</p>
+                <p class="role">UX/UI + Frontend beginner</p>
+
+                <div class="action-icons">
+                    <button class="action-btn">CV</button>
+                    <button class="action-btn">Work</button>
+                    <button class="action-btn" onclick="scrollToContact()">Contact</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+     <section id="contact">
+        <h2>&#9829 Contact Me &#9829</h2>
+
+        <div class="contact-info">
+            <p>
+                 <i class="fa-solid fa-envelope"></i>
+                <strong>Email:</strong>gokcekrcr@gmail.com</p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                <strong>Phone:</strong>+905555455555</p>
+            <p>
+                <i class="fa-brands fa-github"></i> 
+                <strong>GitHub:</strong> github.com/username</p>
+
+    <a href="https://github.com/username" target="_blank">
+        
+    </a>
+</p>
+
+        </div>
+
+        <form id="contact-form">
+            <input type="hidden" name="time" id="time"/>
+
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email"required>
+            </div>
+
+            <input type="text" name="Subject" placeholder="Subject" required>
+
+            <textarea name="message" placeholder="Message" required></textarea>
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+           
+
+
+     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+     
+     <script>
+        emailjs.init({
+            publicKey:"YOUR_PUBLIC_KEY",
+        });
+     </script>
+
+     <script>
+
+       window.addEventListener("load",function(){
+        const form=document.getElementById("contact-form");
+        const timeInput=document.getElementById("time");
+
+        if(timeInput){
+            const now=new Date();
+            timeInput.value=now.toLocaleDateString("tr-TR");
+        }
+
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+
+            emailjs
+            .sendForm(
+                "YOUR_SERVICE_ID",
+                "YOUR_TEMPLATE_ID",
+                form
+            )
+
+            .then(
+                function(){
+                    alert("Message sent!");
+                    form.reset();
+                },
+                function (error){
+                    console.log("FAILED...",error);
+                    alert("Failed to send email");
+                }
+            );
+        });
+     });
+    </script>
+
+    <script>
+        function scrollToContact() {
+            document.querySelector("#contact").scrollIntoView({
+                behavior:"smooth"
+            });
+        }
+    </script>
+    </body>
+</html>

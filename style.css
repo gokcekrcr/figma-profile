@@ -1,0 +1,329 @@
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
+:root{
+    --bg:#f7eaff;
+    --card:#e1d4ff;
+    --accent:#ff5fd2;
+    --accent-2:#8b5cff;
+    --text-main:#341655;
+    --text-soft:#5d3f7a;
+}
+
+/*Gövde ayarları*/
+body{
+    margin: 0;
+    font-family: "Arima madurai",system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/*sayfayı ortaya alan genel container(header+hero kullanacak)*/
+.page-container{
+    max-width: 1100px;
+    margin:0 auto;
+    padding: 24px 32px;
+}
+
+/*linklerin alt çizgisini kaldır*/
+a{
+    color: #341655;
+    text-decoration: none;
+}
+
+/*resimler taşmasın,blok gibi kalsın*/
+img{
+    max-width: 100%;
+    display: block;
+}
+
+.site-header{
+    margin-bottom: 40px;  /*header ve hero arası boşluk*/
+}
+
+.nav-container{
+    display:flex;
+    align-items: center;
+    justify-content:space-between;
+    padding: 20px 40px;
+}
+
+.logo img{
+    width: 70px;   /*Logonun büyüklüğü*/
+    height: auto;
+}
+
+/*NAV BAR*/
+.main-nav{
+    background: var(--card);
+    padding: 10px 30px;
+    border-radius: 999px;
+    display: flex;
+    gap:40px;
+
+}
+
+.nav-spacer{
+    width: 70px;
+}
+
+.nav-link{
+    font-size: x-large;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    position: relative;
+}
+
+.nav-link.active{ /*aktif sayfa*/
+    color: var(--accent-2);
+}
+
+.nav-link::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.2s ease,transform 0.2s ease;
+
+}
+
+.nav-link:hover::after{
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+    padding: 0 80px;   /* ← Sağ–sol boşluk */
+    margin-top: 40px;
+
+}
+
+.hero-left h1{
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    padding: 18px;
+}
+ .subtitle{
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--accent-2);
+}
+
+ .tagline{
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-top: 20px;
+    text-align: justify;
+}
+
+.hero-right{
+    text-align: center;
+}
+
+/*Profil Kartı*/
+
+.avatar-card{
+    background: radial-gradient(circle at top,#ff82e9 0%,#402273 100%);
+    padding: 16px;
+    border-radius: 32px;
+    box-shadow: 0 10px 20px rgba(64,34,115,0.7);
+    margin-bottom: 16px;
+}
+
+.avatar-card img{
+    border-radius: 24px;
+}
+
+.name{
+    font-weight: 700;
+    margin: 4px 0;
+}
+
+.role{
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+}
+
+.action-icons{
+    margin-top: 24px;
+    display: flex;
+    gap:16px;
+    justify-content: center;
+}
+
+.action-btn{
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background: linear-gradient(135deg,#b36bff,#ff6ad5);
+    cursor: pointer;
+    box-shadow: 0 10 px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease,
+    boxshadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.action-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+    filter: brightness(1.08);
+}
+
+.action-btn:active{
+    transform: translateY(0);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.skill-blobs{
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:"code ui" "code figma";
+    column-gap: 24px;
+    row-gap: 12px;
+    align-items: center;
+}
+
+.blob{
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 16px;
+}
+
+.blob-figma{
+ background-image: url("img/figma-blob.png");
+ grid-area: figma;
+ transform: translateY(-20px);
+ justify-self: start;
+
+}
+
+.blob-ui{
+    background-image: url("img/uiux-blob.png");
+    grid-area: ui;
+}
+
+.blob-code{
+    background-image: url(img/code-blob.png);
+    grid-area: code;
+}
+
+.blob-icon{
+    width: 120px;
+}
+
+#contact{
+    margin-top: 120px;
+    padding: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+#contact h2{
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #6a1b9a;
+}
+
+#contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row{
+    display: flex;
+    gap: 16px;
+}
+
+#contact-form input,
+#contact-form textarea{
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid#d8bfd8;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #f3e6ff;
+}
+
+#contact-form textarea{
+    height: 120px;
+    resize: none;
+}
+
+#contact-form button{
+    width: 120px;
+    padding: 10px 0;
+    margin-left: auto;
+    margin-right: auto;
+    background: #d86bff;
+    border: none;
+    color: white;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact-form button:hover{
+    background: #b550d8;
+}
+
+.contact-info{
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #4e2d7f;
+    line-height: 1.6;
+}
+
+.contact-info a{
+    color: #b35cff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-info a:hover{
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+
