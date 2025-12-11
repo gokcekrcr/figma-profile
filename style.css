@@ -318,11 +318,269 @@ img{
     text-decoration: underline;
 }
 
+/*=====About Section=====*/
+
+.about-section{
+    padding:80px 0 120px;
+}
+
+.about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-left {
+    position: relative;
+}
+
+.about-title {
+    font-size: 32px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4f1478; /* başlık rengi */
+    margin-bottom: 8px;
+}
+
+/* Başlığın altındaki ince çizgi */
+.about-accent-line {
+    width: 320px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f5b0ff, #f084ff);
+    margin-bottom: 40px;
+}
+
+.skill-icons {
+    display: flex;
+    gap: 32px;               /* ikonlar arası boşluk */
+    margin-top: 40px;        /* paragraf ile arası */
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.skill-icons img {
+    width: 180px;
+    height: auto;
+}
+
+.about-blob {
+    width: 360px;
+    height: 420px;
+    padding: 20px 10px 40px;
+    background: radial-gradient(#ffc9ff 0, #f392ff 40%, #ea7bff 100%);
+    border-radius: 55% 45% 50% 60%;
+    box-shadow: 0 18px 40px rgba(155, 56, 196, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.blob-title {
+    font-family: 'Arima Madurai', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #4A1F71;
+    text-align: center;
+    margin-bottom: 10px;      /* Aşağıdaki pill’lerle arası */
+    letter-spacing: 1px;
+}
+
+/* Genel pill stili */
+
+.about-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content:center;
+    min-width: 130px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: none;
+    box-shadow: 0 8px 18px rgba(112, 44, 138, 0.25);
+}
+
+/* Her pill için ayrı pastel renkler */
+
+.pill-ux {
+    background: linear-gradient(90deg, #ffe9ff, #fbe1ff);
+    color: #7b3c9c;
+}
+
+.pill-fe {
+    background: linear-gradient(90deg, #e4f5ff, #d6f2ff);
+    color: #275e82;
+}
+
+.pill-html {
+    background: linear-gradient(90deg, #fff4cc, #ffeab3);
+    color: #7c5a21;
+}
+
+.pill-figma {
+    background: linear-gradient(90deg, #e9ffe8, #dcffe1);
+    color: #2d6a4a;
+}
+
+/* Hover mini animasyonu */
+
+.about-pill:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(112, 44, 138, 0.35);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.projects-section{
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projects-title{
+    text-align: center;
+    font-family: "Arima Madurai";
+    font-size: 30px;
+    letter-spacing: 0.12em;
+    color: #3c135f;
+    margin-bottom: 40px;
+}
+
+
+    
+
+.project-category{
+    margin-bottom: 72px;
+}
+
+.project-category h3{
+    font-size: medium;
+    color: #3c135f;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.project-category p{
+    margin: 0;
+    font-size: medium;
+    color: #6a4a8f;
+    text-align: center;
+}
+
+.project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 28px;
+    padding: 0 80px;
+    text-align: initial;
+}
+
+.project-card{
+    background:radial-gradient(circle at top left, #ffe6ff 0, #fff8ff 50%, #ffffff 100%);
+    height: 200px;
+    border-radius: 20px;
+    box-shadow:0 18px 40px rgba(163, 120, 255, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.9);
+        transition: transform 0.18s ease-out,
+                    box-shadow 0.18s ease-out,
+                    background 0.18s ease-out;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-family: "Arima Madurai";
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.project-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0px 24 50px rgba(140,90,255,0.35),
+                 0 0 0 1px rgba(255,255,255,1);
+}
+
+.gallery-section{
+    max-width: 1200px;
+    text-align: left !important;
+    margin-left: 0;
+    padding:80px 0 120px;
+}
+
+.gallery-title{
+
+   font-size: 32px;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   color: #4f1478; 
+   margin-left:160px ;
+   margin-bottom: 8px;
+}
+
+.gallery-intro{
+    max-width: 620px;
+    margin-left: 160px;
+    margin-bottom: 48px;
+    font-size: medium;
+    line-height: 1.7;
+    color: #5f3b8a;
+    text-align: left;
+}
+
+.gallery-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap:28px
+}
+
+.gallery-item {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 24px;
+    padding: 14px 14px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+}
+
+.gallery-item figcaption {
+    font-family: "Arima Madurai", cursive;
+    font-size: 0.95rem;
+    color: #3c135f;
+}
 
 
 
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.14);
+}
 
-
+.gallery-accent-line{
+    width: 320px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f5b0ff, #f084ff);
+    margin-left: 160px;
+    margin-top: 8px;
+    margin-bottom: 40px;
+}
 
 
 

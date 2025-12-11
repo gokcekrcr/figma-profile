@@ -10,10 +10,11 @@
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+        
         
     </head>
+
+   
 
     <body>
 
@@ -29,9 +30,11 @@
 
             <nav class="main-nav">
                 <a href="#"class="nav-link active">HOME</a>
-                <a href="#"class="nav-link">ABOUT</a>
-                <a href="#"class="nav-link">GALLERY</a>
+                <a href="#about"class="nav-link">ABOUT</a>
+                <a href="#gallery"class="nav-link">GALLERY</a>
                 <a class="nav-link" href="#contact">CONTACT</a>
+                
+
             </nav>
 
             <div class="nav-spacer"></div>
@@ -90,8 +93,135 @@
         </main>
     </div>
 
+     <!--About Section-->
+    <section id="about" class="about-section">
+        <div class="about-inner">
+
+            <!--Sol Taraf-->
+            <div class="about-left">
+                <h2 class="about-title">ABOUT</h2>
+
+                <div class="about-accent-line"></div>
+
+                <p class="about-text">
+                    Merhaba! Ben Gökçe.
+                </p>
+
+                <p class="about-text">
+                    UI/UX ve Front-end alanında kendini geliştiren, üretmeyi seven biriyim.
+                </p>
+
+                <p class="about-text">
+                    Amacım güzel görünen, kolay kullanılan dijital deneyimler yaratmak.
+                </p>
+
+                <div class="skill-icons">
+                    <div class="icon-code">
+                        <img src="img/code-image.png" alt="Code Skills" class="code-icon">
+                    </div>
+
+                    <div class="icon-ui">
+                        <img src="img/ux-ui-image.png" alt="UI/UX skills" class="ui-icon">
+                    </div>
+
+                    <div class="icon-figma">
+                        <img src="img/figma-image.png" alt="Figma Design" class="figma-icon">
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <div class="about-right">
+                <div class="about-blob">
+                    <h3 class="blob-title">PROJECTS</h3>
+
+                    <span class="about-pill pill-uxui"
+                          onclick="goToSection('uxui-projects')">UX/UI</span>
+                    <span class="about-pill pill-fe"
+                          onclick="goToSection('frontend-projects')">FRONT-END</span>
+                    <span class="about-pill pill-fe"
+                          onclick="goToSection('htmlcss-projects')">HTML/CSS</span>
+                    <span class="about-pill pill-figma"
+                          onclick="goToSection('figma-projects')">FIGMA</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <h2 class="projects-title">PROJECTS</h2>
+
+        <div id="figma-projects" class="project-category">
+         <h3>Fıgma Projects</h3>
+         <p>Figma ile yaptığım UI tasarımlarım.</p>
+
+<div class="project-grid">
+            <div class="project-card">Figma Project 1</div>
+            <div class="project-card">Figma Project 2</div>
+            <div class="project-card">Figma Project 3</div>
+        </div>
+    </div>
+
+<div id="uxui-projects" class="project-category">
+    <h3>UX/UI Projects</h3>
+    <p>User Experience & Interface tasarım projelerim. </p>
+
+    <div class="project-grid">
+    <div class="project-card">UX/UI Project 1</div>
+    <div class="project-card">UX/UI Project 2</div>
+    <div class="project-card">UX/UI PRoject 3</div>
+     </div>
+</div>
+
+ <div id="frontend-projects" class="project-category">
+    <h3>Front-End Projects </h3>
+    <p>HTML, CSS ve JS ile geliştirdiğim küçük web uygulamaları.</p>
+
+    <div class="project-grid">
+        <div class="project-card">Front-End Project 1</div>
+        <div class="project-card">Front-End Project 2</div>
+        <div class="project-card">Front-End Project 3</div>
+    </div>
+ </div>
+
+ <div id="htmlcss-projects" class="project-category">
+    <h3>HTML-CSS Projects</h3>
+    <p>Responsive layout, mini component ve animation denemelerim.</p>
+
+    <div class="project-grid">
+        <div class="project-card">HTML-CSS Project 1</div>
+        <div class="project-card">HTML-CSS Project 2</div>
+        <div class="project-card">HTML-CSS Project 3</div>
+    </div>
+  </div>
+ </section>
+
+ <section id="gallery" class="gallery-section">
+    <h2 class="gallery-title">GALLERY</h2>
+
+    <div class="gallery-accent-line"></div>
+
+    <p class="gallery-intro">
+        Tasarladığım arayüzlerden, küçük deneysel projelerden ve deneme çalışmalarından bazı kareler.
+    </p>
+
+    <div class="gallery-grid">
+        <figure class="gallery-item">
+           <img src="img/gallery-1.png" alt="Figma UI Design">
+           <figcaption>Figma UI-My Portfolio</figcaption> 
+        </figure>
+
+        <figure class="gallery-item">
+            <img src="img/gallery-2.png" alt="Landing Page">
+            <figcaption>Landing Page-Pastel Portfolio</figcaption>
+        </figure>
+    </div>
+ </section>
+
      <section id="contact">
-        <h2>&#9829 Contact Me &#9829</h2>
+        <h2>&#9829; Contact Me &#9829;</h2>
 
         <div class="contact-info">
             <p>
@@ -106,6 +236,7 @@
                 <strong>GitHub:</strong> github.com/username</p>
 
     <a href="https://github.com/username" target="_blank">
+        github.com/gokcekrcr
         
     </a>
 </p>
@@ -135,7 +266,7 @@
      
      <script>
         emailjs.init({
-            publicKey:"YOUR_PUBLIC_KEY",
+            publicKey:"oaRDo4FadgccI4QYf",
         });
      </script>
 
@@ -155,8 +286,8 @@
 
             emailjs
             .sendForm(
-                "YOUR_SERVICE_ID",
-                "YOUR_TEMPLATE_ID",
+                "service_q3zpipn",
+                "template_na5m1fh",
                 form
             )
 
@@ -181,5 +312,22 @@
             });
         }
     </script>
+
+    <script>
+      function goToSection(sectionId) {
+    const target=document.getElementById(sectionId);
+    if(!target) return;
+
+     const offset=80;
+     const top=target.getBoundingClientRect().top+window.pageYOffset-offset;
+    
+    window.scrollTo({
+        top:top,
+        behavior:"smooth"
+    });
+    }
+
+</script>
+
     </body>
 </html>
